@@ -327,7 +327,11 @@ const PasswordPerformance: React.FC = () => {
   }, [wasmModule, password, calculateStatistics, runHighPrecisionBenchmark]);
 
   useEffect(() => {
-    if (wasmModule && password) analyzePassword();
+    if (!wasmModule || !password) return;
+    const timer = setTimeout(() => {
+      void analyzePassword();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [wasmModule, password, analyzePassword]);
 
   const generateRandomPassword = useCallback(() => {

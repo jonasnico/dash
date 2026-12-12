@@ -102,9 +102,12 @@ const Dashboard: React.FC = () => {
   };
 
   useEffect(() => {
-    fetchUselessFact();
-    fetchWeather();
-    fetchGitHubActivity();
+    const timer = setTimeout(() => {
+      void fetchUselessFact();
+      void fetchWeather();
+      void fetchGitHubActivity();
+    }, 0);
+    return () => clearTimeout(timer);
   }, []);
 
   const getActivityIcon = (eventType: string) => {

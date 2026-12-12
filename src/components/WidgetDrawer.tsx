@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { X, RefreshCw, CloudRain, Sun, Cloud, GitBranch, Star, GitFork } from "lucide-react";
 import Button from "@/components/ui/button";
 import { fetchOsloWeather } from "@/services/weatherService";
@@ -26,8 +26,10 @@ const WidgetDrawer: React.FC<WidgetDrawerProps> = ({ open, onClose }) => {
   const [weatherError, setWeatherError] = useState<string | null>(null);
 
   const [githubActivity, setGithubActivity] = useState<GitHubEvent[]>([]);
+  const [githubFetchedAt, setGithubFetchedAt] = useState<number>(0);
   const [githubLoading, setGithubLoading] = useState(false);
   const [githubError, setGithubError] = useState<string | null>(null);
+  const hasLoadedRef = useRef(false);
 
   const fetchFact = async () => {
     setFactLoading(true);
@@ -63,6 +65,7 @@ const WidgetDrawer: React.FC<WidgetDrawerProps> = ({ open, onClose }) => {
       if (!res.ok) throw new Error("Failed to fetch GitHub activity");
       const events = await res.json();
       setGithubActivity(events.slice(0, 5));
+      setGithubFetchedAt(Date.now());
     } catch (err) {
       setGithubError(err instanceof Error ? err.message : "Failed to load GitHub activity");
     } finally {
@@ -71,9 +74,14 @@ const WidgetDrawer: React.FC<WidgetDrawerProps> = ({ open, onClose }) => {
   };
 
   useEffect(() => {
-    if (open && !fact && !factLoading) fetchFact();
-    if (open && !weather && !weatherLoading) fetchWeather();
-    if (open && githubActivity.length === 0 && !githubLoading) fetchGithub();
+    if (!open || hasLoadedRef.current) return;
+    const timer = setTimeout(() => {
+      hasLoadedRef.current = true;
+      void fetchFact();
+      void fetchWeather();
+      void fetchGithub();
+    }, 0);
+    return () => clearTimeout(timer);
   }, [open]);
 
   const getCurrentWeather = (): CurrentWeather | null => {
@@ -118,7 +126,7 @@ const WidgetDrawer: React.FC<WidgetDrawerProps> = ({ open, onClose }) => {
   };
 
   const formatTimeAgo = (dateString: string) => {
-    const diffH = Math.floor((Date.now() - new Date(dateString).getTime()) / 3_600_000);
+    const diffH = Math.floor((githubFetchedAt - new Date(dateString).getTime()) / 3_600_000);
     if (diffH < 1) return "Just now";
     if (diffH < 24) return `${diffH}h ago`;
     return `${Math.floor(diffH / 24)}d ago`;
