@@ -26,13 +26,16 @@ interface ButtonProps extends React.ComponentProps<"button"> {
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className = "", variant = "default", size = "default", ...props }, ref) => (
+  (
+    { className = "", variant = "default", size = "default", ...props },
+    ref,
+  ) => (
     <button
       ref={ref}
       className={`${BASE_CLASSES} ${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${className}`.trim()}
       {...props}
     />
-  )
+  ),
 );
 
 Button.displayName = "Button";

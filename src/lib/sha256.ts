@@ -3,7 +3,11 @@ function firstPrimes(count: number): number[] {
   let candidate = 2;
   while (primes.length < count) {
     let isPrime = true;
-    for (let i = 0; i < primes.length && primes[i] * primes[i] <= candidate; i++) {
+    for (
+      let i = 0;
+      i < primes.length && primes[i] * primes[i] <= candidate;
+      i++
+    ) {
       if (candidate % primes[i] === 0) {
         isPrime = false;
         break;
@@ -18,11 +22,11 @@ function firstPrimes(count: number): number[] {
 const PRIMES_64 = firstPrimes(64);
 const INITIAL_HASH = Uint32Array.from(
   PRIMES_64.slice(0, 8),
-  (p) => Math.floor((Math.sqrt(p) % 1) * 0x100000000) >>> 0
+  (p) => Math.floor((Math.sqrt(p) % 1) * 0x100000000) >>> 0,
 );
 const ROUND_CONSTANTS = Uint32Array.from(
   PRIMES_64,
-  (p) => Math.floor((Math.cbrt(p) % 1) * 0x100000000) >>> 0
+  (p) => Math.floor((Math.cbrt(p) % 1) * 0x100000000) >>> 0,
 );
 
 const W = new Uint32Array(64);

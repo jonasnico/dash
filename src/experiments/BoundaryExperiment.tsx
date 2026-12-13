@@ -1,6 +1,7 @@
-import React, { useState, useCallback } from "react";
-import { Play, CheckCircle2, AlertTriangle } from "lucide-react";
-import Button from "@/components/ui/button";
+import { AlertTriangle, CheckCircle2, Play } from "lucide-react";
+import type React from "react";
+import { useCallback, useState } from "react";
+import Button from "@/components/Button";
 import MetricCompare from "@/components/MetricCompare";
 import { fnv1a32JS } from "@/lib/sha256";
 import type { WasmLabRuntime } from "@/lib/wasm";
@@ -44,7 +45,10 @@ const BoundaryExperiment: React.FC<BoundaryExperimentProps> = ({ runtime }) => {
     requestAnimationFrame(() => {
       setTimeout(() => {
         if (mode === "strings") {
-          const items = Array.from({ length: count }, (_, i) => `item-${i}-payload-data`);
+          const items = Array.from(
+            { length: count },
+            (_, i) => `item-${i}-payload-data`,
+          );
           const joined = items.join("\n");
 
           const jsStart = performance.now();
@@ -57,12 +61,15 @@ const BoundaryExperiment: React.FC<BoundaryExperimentProps> = ({ runtime }) => {
           const perCallStart = performance.now();
           let perCallAcc = 0;
           for (let i = 0; i < items.length; i++) {
-            perCallAcc = (perCallAcc ^ runtime.exports.boundary_fnv1a_single(items[i])) >>> 0;
+            perCallAcc =
+              (perCallAcc ^ runtime.exports.boundary_fnv1a_single(items[i])) >>>
+              0;
           }
           const wasmPerCallMs = performance.now() - perCallStart;
 
           const batchStart = performance.now();
-          const wasmBatchedChecksum = runtime.exports.boundary_fnv1a_batch(joined) >>> 0;
+          const wasmBatchedChecksum =
+            runtime.exports.boundary_fnv1a_batch(joined) >>> 0;
           const wasmBatchedMs = performance.now() - batchStart;
 
           setResult({
@@ -86,12 +93,14 @@ const BoundaryExperiment: React.FC<BoundaryExperimentProps> = ({ runtime }) => {
           const perCallStart = performance.now();
           let perCallAcc = 0;
           for (let i = 0; i < count; i++) {
-            perCallAcc = (perCallAcc + runtime.exports.boundary_add_one(i)) >>> 0;
+            perCallAcc =
+              (perCallAcc + runtime.exports.boundary_add_one(i)) >>> 0;
           }
           const wasmPerCallMs = performance.now() - perCallStart;
 
           const batchStart = performance.now();
-          const wasmBatchedChecksum = runtime.exports.boundary_sum_range(count) >>> 0;
+          const wasmBatchedChecksum =
+            runtime.exports.boundary_sum_range(count) >>> 0;
           const wasmBatchedMs = performance.now() - batchStart;
 
           setResult({
@@ -123,8 +132,9 @@ const BoundaryExperiment: React.FC<BoundaryExperimentProps> = ({ runtime }) => {
           03 · FFI Boundary Overhead
         </h2>
         <p className="text-sm text-foreground/65 mt-1 max-w-2xl">
-          Compares calling WASM once per item (paying JS↔WASM marshaling on every call) against
-          batching the exact same work into a single boundary crossing.
+          Compares calling WASM once per item (paying JS↔WASM marshaling on
+          every call) against batching the exact same work into a single
+          boundary crossing.
         </p>
       </div>
 
@@ -139,6 +149,7 @@ const BoundaryExperiment: React.FC<BoundaryExperimentProps> = ({ runtime }) => {
             ).map((opt) => (
               <button
                 key={opt.id}
+                type="button"
                 onClick={() => switchMode(opt.id)}
                 className={`px-3.5 py-2 border-2 border-border font-mono text-xs uppercase transition-colors ${
                   mode === opt.id
@@ -151,7 +162,11 @@ const BoundaryExperiment: React.FC<BoundaryExperimentProps> = ({ runtime }) => {
             ))}
           </div>
 
-          <Button onClick={runBenchmark} disabled={!runtime || running} size="lg">
+          <Button
+            onClick={runBenchmark}
+            disabled={!runtime || running}
+            size="lg"
+          >
             <Play size={15} />
             {running ? "Running..." : "Run Boundary Test"}
           </Button>
@@ -164,6 +179,7 @@ const BoundaryExperiment: React.FC<BoundaryExperimentProps> = ({ runtime }) => {
           {counts.map((c) => (
             <button
               key={c}
+              type="button"
               onClick={() => setCount(c)}
               className={`px-3 py-1.5 border-2 border-border font-mono text-xs ${
                 count === c ? "bg-foreground text-background" : "bg-background"
@@ -209,12 +225,16 @@ const BoundaryExperiment: React.FC<BoundaryExperimentProps> = ({ runtime }) => {
               {checksumsMatch ? (
                 <>
                   <CheckCircle2 size={15} className="text-status-ok shrink-0" />
-                  <span className="uppercase tracking-wider">All 3 checksums match</span>
+                  <span className="uppercase tracking-wider">
+                    All 3 checksums match
+                  </span>
                 </>
               ) : (
                 <>
                   <AlertTriangle size={15} className="text-main shrink-0" />
-                  <span className="uppercase tracking-wider text-main">Checksum mismatch</span>
+                  <span className="uppercase tracking-wider text-main">
+                    Checksum mismatch
+                  </span>
                 </>
               )}
             </div>

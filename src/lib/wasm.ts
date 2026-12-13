@@ -1,5 +1,5 @@
-import init, * as wasmExports from "@/wasm/wasm_lab";
 import type { InitOutput } from "@/wasm/wasm_lab";
+import init, * as wasmExports from "@/wasm/wasm_lab";
 
 export interface WasmLabRuntime {
   exports: typeof wasmExports;

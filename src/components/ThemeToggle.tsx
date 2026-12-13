@@ -1,13 +1,16 @@
-import React, { useEffect, useState } from "react";
 import { Moon, Sun } from "lucide-react";
-import Button from "@/components/ui/button";
+import type React from "react";
+import { useEffect, useState } from "react";
+import Button from "@/components/Button";
 
 type Theme = "light" | "dark";
 
 function resolveInitialTheme(): Theme {
   const saved = localStorage.getItem("theme");
   if (saved === "light" || saved === "dark") return saved;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
 }
 
 const ThemeToggle: React.FC = () => {
@@ -20,7 +23,8 @@ const ThemeToggle: React.FC = () => {
     localStorage.setItem("theme", theme);
   }, [theme]);
 
-  const toggleTheme = () => setTheme((prev) => (prev === "light" ? "dark" : "light"));
+  const toggleTheme = () =>
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
 
   return (
     <Button

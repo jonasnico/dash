@@ -38,6 +38,7 @@ All tokens are in `src/index.css` via `@theme inline`:
 - `src/wasm/` — compiled `wasm-pack` output (do not edit directly)
 
 ### WASM source
+
 - `wasm-lab/src/lib.rs` — Rust crate (`opt-level = 3`, `lto = true`)
 - Build: `PATH="$HOME/.cargo/bin:$PATH" pnpm build:wasm`
 - Test: `PATH="$HOME/.cargo/bin:$PATH" pnpm test:wasm`
@@ -50,4 +51,3 @@ All tokens are in `src/index.css` via `@theme inline`:
 - **TypeScript types are documentation** — use precise types to communicate intent
 - **Readable code over clever code**
 - **Zero tolerance for unnecessary comments**
-

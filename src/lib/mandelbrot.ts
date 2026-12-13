@@ -5,7 +5,7 @@ export function renderMandelbrotJS(
   centerX: number,
   centerY: number,
   zoom: number,
-  maxIter: number
+  maxIter: number,
 ): void {
   const scale = 3.2 / (zoom * Math.min(width, height));
   const halfW = width * 0.5;

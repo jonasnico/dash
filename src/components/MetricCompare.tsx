@@ -1,4 +1,4 @@
-import React from "react";
+import type React from "react";
 
 export interface CompareEntry {
   label: string;
@@ -28,8 +28,8 @@ const MetricCompare: React.FC<MetricCompareProps> = ({
           entries.length === 2 && speedup !== undefined
             ? "md:grid-cols-3"
             : entries.length === 3
-            ? "md:grid-cols-3"
-            : "md:grid-cols-2"
+              ? "md:grid-cols-3"
+              : "md:grid-cols-2"
         }`}
       >
         {entries.map((entry) => (
@@ -46,10 +46,14 @@ const MetricCompare: React.FC<MetricCompareProps> = ({
               </span>
             </div>
             <div className="font-heading text-3xl sm:text-4xl leading-none">
-              {entry.ms < 10 ? `${entry.ms.toFixed(2)}ms` : `${entry.ms.toFixed(1)}ms`}
+              {entry.ms < 10
+                ? `${entry.ms.toFixed(2)}ms`
+                : `${entry.ms.toFixed(1)}ms`}
             </div>
             {entry.detail && (
-              <p className="font-mono text-[11px] text-foreground/50">{entry.detail}</p>
+              <p className="font-mono text-[11px] text-foreground/50">
+                {entry.detail}
+              </p>
             )}
           </div>
         ))}
@@ -65,7 +69,9 @@ const MetricCompare: React.FC<MetricCompareProps> = ({
               </span>
             </div>
             <div className="font-heading text-3xl sm:text-4xl leading-none">
-              {speedup >= 1 ? `${speedup.toFixed(2)}×` : `${(1 / speedup).toFixed(2)}×`}
+              {speedup >= 1
+                ? `${speedup.toFixed(2)}×`
+                : `${(1 / speedup).toFixed(2)}×`}
             </div>
             <p className="font-mono text-[11px] opacity-80">
               {speedup >= 1 ? "WASM speedup over JS" : "JS faster than WASM"}
@@ -82,7 +88,10 @@ const MetricCompare: React.FC<MetricCompareProps> = ({
         </div>
         <div className="space-y-2.5">
           {entries.map((entry) => (
-            <div key={entry.label} className="grid grid-cols-[120px_1fr_72px] items-center gap-3">
+            <div
+              key={entry.label}
+              className="grid grid-cols-[120px_1fr_72px] items-center gap-3"
+            >
               <span className="font-mono text-xs truncate text-foreground/70">
                 {entry.label}
               </span>
@@ -95,7 +104,9 @@ const MetricCompare: React.FC<MetricCompareProps> = ({
                 />
               </div>
               <span className="font-mono text-xs text-right tabular-nums">
-                {entry.ms < 10 ? `${entry.ms.toFixed(2)}ms` : `${entry.ms.toFixed(1)}ms`}
+                {entry.ms < 10
+                  ? `${entry.ms.toFixed(2)}ms`
+                  : `${entry.ms.toFixed(1)}ms`}
               </span>
             </div>
           ))}

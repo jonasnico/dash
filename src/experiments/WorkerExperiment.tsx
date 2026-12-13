@@ -1,14 +1,19 @@
-import React, { useState, useEffect, useRef } from "react";
 import { Cpu, Layers } from "lucide-react";
-import Button from "@/components/ui/button";
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
+import Button from "@/components/Button";
 import type { WasmLabRuntime } from "@/lib/wasm";
-import type { WorkerPowRequest, WorkerPowResponse } from "@/workers/wasm.worker";
+import type {
+  WorkerPowRequest,
+  WorkerPowResponse,
+} from "@/workers/wasm.worker";
 
 interface WorkerExperimentProps {
   runtime: WasmLabRuntime | null;
 }
 
 interface PowRun {
+  id: number;
   mode: "main" | "worker";
   nonce: string;
   hash: string;
@@ -25,7 +30,9 @@ const DIFFICULTIES = [
 const WorkerExperiment: React.FC<WorkerExperimentProps> = ({ runtime }) => {
   const [prefix, setPrefix] = useState("wasm-block");
   const [leadingZeros, setLeadingZeros] = useState(5);
-  const [runningMode, setRunningMode] = useState<"main" | "worker" | null>(null);
+  const [runningMode, setRunningMode] = useState<"main" | "worker" | null>(
+    null,
+  );
   const [runs, setRuns] = useState<PowRun[]>([]);
   const [fps, setFps] = useState(60);
 
@@ -36,9 +43,12 @@ const WorkerExperiment: React.FC<WorkerExperimentProps> = ({ runtime }) => {
   const trackingGapRef = useRef(false);
 
   useEffect(() => {
-    const worker = new Worker(new URL("../workers/wasm.worker.ts", import.meta.url), {
-      type: "module",
-    });
+    const worker = new Worker(
+      new URL("../workers/wasm.worker.ts", import.meta.url),
+      {
+        type: "module",
+      },
+    );
     workerRef.current = worker;
     return () => {
       worker.terminate();
@@ -100,6 +110,7 @@ const WorkerExperiment: React.FC<WorkerExperimentProps> = ({ runtime }) => {
         trackingGapRef.current = false;
         setRuns((prev) => [
           {
+            id: ++requestIdRef.current,
             mode: "main",
             nonce,
             hash,
@@ -128,6 +139,7 @@ const WorkerExperiment: React.FC<WorkerExperimentProps> = ({ runtime }) => {
       trackingGapRef.current = false;
       setRuns((prev) => [
         {
+          id,
           mode: "worker",
           nonce: event.data.nonce,
           hash: event.data.hash,
@@ -151,8 +163,9 @@ const WorkerExperiment: React.FC<WorkerExperimentProps> = ({ runtime }) => {
           04 · Main Thread vs. Web Worker
         </h2>
         <p className="text-sm text-foreground/65 mt-1 max-w-2xl">
-          Mines a SHA-256 proof-of-work nonce in Rust WASM. Watch the live motion bar freeze when
-          executed on the main thread, versus staying smooth at 60fps inside a Web Worker.
+          Mines a SHA-256 proof-of-work nonce in Rust WASM. Watch the live
+          motion bar freeze when executed on the main thread, versus staying
+          smooth at 60fps inside a Web Worker.
         </p>
       </div>
 
@@ -198,9 +211,14 @@ const WorkerExperiment: React.FC<WorkerExperimentProps> = ({ runtime }) => {
               <Cpu size={15} />
               {runningMode === "main" ? "Blocking..." : "Run on Main Thread"}
             </Button>
-            <Button onClick={runInWorker} disabled={!runtime || runningMode !== null}>
+            <Button
+              onClick={runInWorker}
+              disabled={!runtime || runningMode !== null}
+            >
               <Layers size={15} />
-              {runningMode === "worker" ? "Mining in Worker..." : "Run in Web Worker"}
+              {runningMode === "worker"
+                ? "Mining in Worker..."
+                : "Run in Web Worker"}
             </Button>
           </div>
         </div>
@@ -212,6 +230,7 @@ const WorkerExperiment: React.FC<WorkerExperimentProps> = ({ runtime }) => {
           {DIFFICULTIES.map((diff) => (
             <button
               key={diff.zeros}
+              type="button"
               onClick={() => setLeadingZeros(diff.zeros)}
               className={`px-3 py-1.5 border-2 border-border font-mono text-xs ${
                 leadingZeros === diff.zeros
@@ -232,14 +251,16 @@ const WorkerExperiment: React.FC<WorkerExperimentProps> = ({ runtime }) => {
               <tr>
                 <th className="p-3 uppercase tracking-wider">Thread</th>
                 <th className="p-3 uppercase tracking-wider">Compute</th>
-                <th className="p-3 uppercase tracking-wider">Max Frame Stall</th>
+                <th className="p-3 uppercase tracking-wider">
+                  Max Frame Stall
+                </th>
                 <th className="p-3 uppercase tracking-wider">Nonce</th>
                 <th className="p-3 uppercase tracking-wider">Hash</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border/20">
-              {runs.map((run, idx) => (
-                <tr key={`${run.nonce}-${idx}`}>
+              {runs.map((run) => (
+                <tr key={run.id}>
                   <td className="p-3 font-bold uppercase">
                     <span
                       className={
@@ -249,12 +270,18 @@ const WorkerExperiment: React.FC<WorkerExperimentProps> = ({ runtime }) => {
                       {run.mode === "worker" ? "Web Worker" : "Main Thread"}
                     </span>
                   </td>
-                  <td className="p-3 tabular-nums">{run.elapsedMs.toFixed(1)}ms</td>
+                  <td className="p-3 tabular-nums">
+                    {run.elapsedMs.toFixed(1)}ms
+                  </td>
                   <td className="p-3 tabular-nums font-bold">
                     {run.maxFrameGapMs.toFixed(1)}ms
                   </td>
-                  <td className="p-3 tabular-nums">{Number(run.nonce).toLocaleString()}</td>
-                  <td className="p-3 text-foreground/60">{run.hash.slice(0, 20)}…</td>
+                  <td className="p-3 tabular-nums">
+                    {Number(run.nonce).toLocaleString()}
+                  </td>
+                  <td className="p-3 text-foreground/60">
+                    {run.hash.slice(0, 20)}…
+                  </td>
                 </tr>
               ))}
             </tbody>

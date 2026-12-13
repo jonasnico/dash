@@ -1,6 +1,7 @@
-import React, { useState, useCallback } from "react";
-import { Play, CheckCircle2, AlertTriangle } from "lucide-react";
-import Button from "@/components/ui/button";
+import { AlertTriangle, CheckCircle2, Play } from "lucide-react";
+import type React from "react";
+import { useCallback, useState } from "react";
+import Button from "@/components/Button";
 import MetricCompare from "@/components/MetricCompare";
 import { sha256ChainJS } from "@/lib/sha256";
 import type { WasmLabRuntime } from "@/lib/wasm";
@@ -57,8 +58,9 @@ const ComputeExperiment: React.FC<ComputeExperimentProps> = ({ runtime }) => {
           01 · Iterative SHA-256 Compute
         </h2>
         <p className="text-sm text-foreground/65 mt-1 max-w-2xl">
-          Chains SHA-256 digests so each round depends on the previous output (no dead-code
-          elimination). Pure CPU integer bit-ops where compiled Rust WASM excels over JS.
+          Chains SHA-256 digests so each round depends on the previous output
+          (no dead-code elimination). Pure CPU integer bit-ops where compiled
+          Rust WASM excels over JS.
         </p>
       </div>
 
@@ -81,7 +83,11 @@ const ComputeExperiment: React.FC<ComputeExperimentProps> = ({ runtime }) => {
             />
           </div>
 
-          <Button onClick={runBenchmark} disabled={!runtime || running} size="lg">
+          <Button
+            onClick={runBenchmark}
+            disabled={!runtime || running}
+            size="lg"
+          >
             <Play size={15} />
             {running ? "Running..." : "Run Benchmark"}
           </Button>
@@ -94,6 +100,7 @@ const ComputeExperiment: React.FC<ComputeExperimentProps> = ({ runtime }) => {
           {ROUND_PRESETS.map((preset) => (
             <button
               key={preset}
+              type="button"
               onClick={() => setRounds(preset)}
               className={`px-3 py-1.5 border-2 border-border font-mono text-xs transition-colors ${
                 rounds === preset
@@ -133,12 +140,16 @@ const ComputeExperiment: React.FC<ComputeExperimentProps> = ({ runtime }) => {
               {hashesMatch ? (
                 <>
                   <CheckCircle2 size={15} className="text-status-ok shrink-0" />
-                  <span className="uppercase tracking-wider">Output verified identical</span>
+                  <span className="uppercase tracking-wider">
+                    Output verified identical
+                  </span>
                 </>
               ) : (
                 <>
                   <AlertTriangle size={15} className="text-main shrink-0" />
-                  <span className="uppercase tracking-wider text-main">Digest mismatch</span>
+                  <span className="uppercase tracking-wider text-main">
+                    Digest mismatch
+                  </span>
                 </>
               )}
             </div>

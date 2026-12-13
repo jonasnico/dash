@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useRef, useCallback } from "react";
-import { RotateCcw, Play } from "lucide-react";
-import Button from "@/components/ui/button";
+import { Play, RotateCcw } from "lucide-react";
+import type React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import Button from "@/components/Button";
 import MetricCompare from "@/components/MetricCompare";
 import { renderMandelbrotJS } from "@/lib/mandelbrot";
 import type { WasmLabRuntime } from "@/lib/wasm";
@@ -26,14 +27,22 @@ const HEIGHT = 380;
 
 const PRESETS: { name: string; view: Viewport }[] = [
   { name: "Full Set", view: { centerX: -0.5, centerY: 0.0, zoom: 1 } },
-  { name: "Seahorse", view: { centerX: -0.743643, centerY: 0.131825, zoom: 120 } },
+  {
+    name: "Seahorse",
+    view: { centerX: -0.743643, centerY: 0.131825, zoom: 120 },
+  },
   { name: "Elephant", view: { centerX: 0.285, centerY: 0.01, zoom: 28 } },
-  { name: "Spiral", view: { centerX: -0.761574, centerY: -0.0847596, zoom: 350 } },
+  {
+    name: "Spiral",
+    view: { centerX: -0.761574, centerY: -0.0847596, zoom: 350 },
+  },
 ];
 
 const ITER_PRESETS = [100, 250, 500, 1000];
 
-const MandelbrotExperiment: React.FC<MandelbrotExperimentProps> = ({ runtime }) => {
+const MandelbrotExperiment: React.FC<MandelbrotExperimentProps> = ({
+  runtime,
+}) => {
   const [engine, setEngine] = useState<"wasm" | "js">("wasm");
   const [maxIter, setMaxIter] = useState(250);
   const [viewport, setViewport] = useState<Viewport>(PRESETS[0].view);
@@ -55,7 +64,11 @@ const MandelbrotExperiment: React.FC<MandelbrotExperimentProps> = ({ runtime }) 
   }, [runtime]);
 
   const drawFrame = useCallback(
-    (targetEngine: "wasm" | "js", view: Viewport, iterations: number): number => {
+    (
+      targetEngine: "wasm" | "js",
+      view: Viewport,
+      iterations: number,
+    ): number => {
       const el = canvasRef.current;
       if (!el) return 0;
       const ctx = el.getContext("2d");
@@ -68,7 +81,7 @@ const MandelbrotExperiment: React.FC<MandelbrotExperimentProps> = ({ runtime }) 
         const viewBytes = new Uint8ClampedArray(
           runtime.memory.buffer,
           wasmCanvas.ptr(),
-          wasmCanvas.len()
+          wasmCanvas.len(),
         );
         ctx.putImageData(new ImageData(viewBytes, WIDTH, HEIGHT), 0, 0);
         return performance.now() - start;
@@ -85,16 +98,20 @@ const MandelbrotExperiment: React.FC<MandelbrotExperimentProps> = ({ runtime }) 
         view.centerX,
         view.centerY,
         view.zoom,
-        iterations
+        iterations,
       );
       ctx.putImageData(
-        new ImageData(jsBufferRef.current as Uint8ClampedArray<ArrayBuffer>, WIDTH, HEIGHT),
+        new ImageData(
+          jsBufferRef.current as Uint8ClampedArray<ArrayBuffer>,
+          WIDTH,
+          HEIGHT,
+        ),
         0,
-        0
+        0,
       );
       return performance.now() - start;
     },
-    [runtime]
+    [runtime],
   );
 
   useEffect(() => {
@@ -116,7 +133,9 @@ const MandelbrotExperiment: React.FC<MandelbrotExperimentProps> = ({ runtime }) 
     setViewport({
       centerX: nextX,
       centerY: nextY,
-      zoom: event.shiftKey ? Math.max(1, viewport.zoom / 2.5) : viewport.zoom * 2.5,
+      zoom: event.shiftKey
+        ? Math.max(1, viewport.zoom / 2.5)
+        : viewport.zoom * 2.5,
     });
   };
 
@@ -135,10 +154,11 @@ const MandelbrotExperiment: React.FC<MandelbrotExperimentProps> = ({ runtime }) 
           02 · Shared Memory Pixel Buffer
         </h2>
         <p className="text-sm text-foreground/65 mt-1 max-w-2xl">
-          Rust writes RGBA pixels directly into WASM linear memory; JS reads the buffer via a
-          zero-copy <code className="font-mono text-xs">Uint8ClampedArray</code> view into{" "}
-          <code className="font-mono text-xs">WebAssembly.Memory</code>. Click the fractal to zoom
-          in (Shift+click to zoom out).
+          Rust writes RGBA pixels directly into WASM linear memory; JS reads the
+          buffer via a zero-copy{" "}
+          <code className="font-mono text-xs">Uint8ClampedArray</code> view into{" "}
+          <code className="font-mono text-xs">WebAssembly.Memory</code>. Click
+          the fractal to zoom in (Shift+click to zoom out).
         </p>
       </div>
 
@@ -148,6 +168,7 @@ const MandelbrotExperiment: React.FC<MandelbrotExperimentProps> = ({ runtime }) 
             {(["wasm", "js"] as const).map((mode) => (
               <button
                 key={mode}
+                type="button"
                 onClick={() => setEngine(mode)}
                 className={`px-3.5 py-1.5 border-2 border-border font-mono text-xs uppercase transition-colors ${
                   engine === mode
@@ -166,9 +187,12 @@ const MandelbrotExperiment: React.FC<MandelbrotExperimentProps> = ({ runtime }) 
               {ITER_PRESETS.map((it) => (
                 <button
                   key={it}
+                  type="button"
                   onClick={() => setMaxIter(it)}
                   className={`px-2.5 py-1.5 border-2 border-border font-mono text-xs ${
-                    maxIter === it ? "bg-foreground text-background" : "bg-background"
+                    maxIter === it
+                      ? "bg-foreground text-background"
+                      : "bg-background"
                   }`}
                 >
                   {it}
@@ -178,7 +202,11 @@ const MandelbrotExperiment: React.FC<MandelbrotExperimentProps> = ({ runtime }) 
           </div>
 
           <div className="flex items-center gap-2">
-            <Button variant="neutral" size="sm" onClick={() => setViewport(PRESETS[0].view)}>
+            <Button
+              variant="neutral"
+              size="sm"
+              onClick={() => setViewport(PRESETS[0].view)}
+            >
               <RotateCcw size={14} />
               Reset
             </Button>
@@ -204,6 +232,7 @@ const MandelbrotExperiment: React.FC<MandelbrotExperimentProps> = ({ runtime }) 
             {PRESETS.map((preset) => (
               <button
                 key={preset.name}
+                type="button"
                 onClick={() => setViewport(preset.view)}
                 className="px-2.5 py-1 border border-border/60 bg-background hover:border-main font-mono text-[11px] uppercase"
               >

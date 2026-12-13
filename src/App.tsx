@@ -1,11 +1,11 @@
+import { ArrowLeftRight, Cpu, Grid2x2, Layers } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Cpu, Grid2x2, ArrowLeftRight, Layers } from "lucide-react";
 import ThemeToggle from "@/components/ThemeToggle";
-import { loadWasmLab, type WasmLabRuntime } from "@/lib/wasm";
+import BoundaryExperiment from "@/experiments/BoundaryExperiment";
 import ComputeExperiment from "@/experiments/ComputeExperiment";
 import MandelbrotExperiment from "@/experiments/MandelbrotExperiment";
-import BoundaryExperiment from "@/experiments/BoundaryExperiment";
 import WorkerExperiment from "@/experiments/WorkerExperiment";
+import { loadWasmLab, type WasmLabRuntime } from "@/lib/wasm";
 
 type TabId = "compute" | "memory" | "boundary" | "worker";
 
@@ -39,7 +39,10 @@ function App() {
         if (active) setRuntime(rt);
       })
       .catch((err) => {
-        if (active) setLoadError(err instanceof Error ? err.message : "Failed to load WASM");
+        if (active)
+          setLoadError(
+            err instanceof Error ? err.message : "Failed to load WASM",
+          );
       });
     return () => {
       active = false;
@@ -66,8 +69,8 @@ function App() {
                   loadError
                     ? "bg-main"
                     : runtime
-                    ? "bg-status-ok"
-                    : "bg-foreground/30 animate-pulse"
+                      ? "bg-status-ok"
+                      : "bg-foreground/30 animate-pulse"
                 }`}
               />
               <span>
