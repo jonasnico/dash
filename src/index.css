@@ -2,7 +2,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ─── SWISS INDUSTRIAL PRINT (Light) ─────────────────────────────────────── */
 :root {
   --border-radius: 0px;
   --box-shadow-x: 4px;
@@ -10,32 +9,28 @@
   --reverse-box-shadow-x: -4px;
   --reverse-box-shadow-y: -4px;
 
-  --heading-font-weight: 900;
-  --base-font-weight: 400;
-
   --background: #f4f4f0;
-  --secondary-background: #eaeae4;
+  --secondary-background: #ffffff;
   --foreground: #111111;
-  --main-foreground: #f4f4f0;
+  --main-foreground: #ffffff;
 
   --main: #e61919;
   --border: #111111;
   --ring: #111111;
-  --overlay: rgba(0, 0, 0, 0.75);
+  --status-ok: #15803d;
 
   --shadow: var(--box-shadow-x) var(--box-shadow-y) 0px 0px var(--border);
 }
 
-/* ─── TACTICAL TELEMETRY (Dark) ──────────────────────────────────────────── */
 .dark {
-  --background: #0a0a0a;
-  --secondary-background: #141414;
-  --foreground: #eaeaea;
-  --main: #e61919;
-  --main-foreground: #eaeaea;
-  --border: #eaeaea;
-  --ring: #eaeaea;
-  --overlay: rgba(0, 0, 0, 0.85);
+  --background: #0d0d0d;
+  --secondary-background: #161616;
+  --foreground: #f2f2ee;
+  --main: #ff2d2d;
+  --main-foreground: #ffffff;
+  --border: #f2f2ee;
+  --ring: #f2f2ee;
+  --status-ok: #4ade80;
   --shadow: var(--box-shadow-x) var(--box-shadow-y) 0px 0px var(--border);
 }
 
@@ -46,8 +41,12 @@
   --color-foreground: var(--foreground);
   --color-main-foreground: var(--main-foreground);
   --color-border: var(--border);
-  --color-overlay: var(--overlay);
   --color-ring: var(--ring);
+  --color-status-ok: var(--status-ok);
+
+  --font-base: "DM Sans", system-ui, sans-serif;
+  --font-heading: "Archivo Black", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
 
   --spacing-boxShadowX: var(--box-shadow-x);
   --spacing-boxShadowY: var(--box-shadow-y);
@@ -56,59 +55,15 @@
 
   --radius-base: var(--border-radius);
   --shadow-shadow: var(--shadow);
-
-  --font-weight-base: var(--base-font-weight);
-  --font-weight-heading: var(--heading-font-weight);
 }
 
 @layer base {
   body {
-    @apply text-foreground font-base bg-background;
+    @apply text-foreground font-base bg-background antialiased;
     overflow-x: hidden;
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
   }
-
-  /* ── Mechanical noise grain overlay ── */
-  body::before {
-    content: '';
-    position: fixed;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    pointer-events: none;
-    z-index: 9998;
-    opacity: 0.04;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-repeat: repeat;
-    background-size: 300px 300px;
-  }
-
-  /* ── CRT Scanlines (dark mode only) ── */
-  .dark body::after {
-    content: '';
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: 9999;
-    background: repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 2px,
-      rgba(0, 0, 0, 0.09) 2px,
-      rgba(0, 0, 0, 0.09) 4px
-    );
-  }
-}
-
-/* ── Phosphor glow utilities (dark mode) ── */
-.dark .glow-red {
-  text-shadow: 0 0 12px rgba(230, 25, 25, 0.55);
-}
-
-.dark .glow-green {
-  text-shadow: 0 0 10px rgba(74, 246, 38, 0.5);
 }

@@ -1,26 +1,20 @@
-# The Dash — Password Performance Lab
+# WASM Lab — Rust & WebAssembly Playground
 
-A personal playground for experimenting with web tech, focused on benchmarking JavaScript vs Rust WebAssembly for password analysis.
+An interactive multi-experiment lab for exploring Rust + WebAssembly patterns in the browser and comparing them against JavaScript.
 
 ## Stack
 
 - **React 19** + TypeScript + Vite
-- **Tailwind CSS v4** — Swiss Poster Brutalism design system
-- **Rust + wasm-pack** — compiled to WebAssembly for true JS vs WASM performance comparison
-- **React Router DOM** — client-side routing
-- **Lucide React** — icons
+- **Tailwind CSS v4** (`@tailwindcss/vite`) — Swiss Poster Brutalism design system (`Archivo Black`, `DM Sans`, `IBM Plex Mono`)
+- **Rust + wasm-pack** (`wasm-lab/`) — compiled to WebAssembly (`src/wasm/`)
 - **pnpm** — package manager
 
-## Design
+## Experiments
 
-Swiss Poster Brutalism aesthetic: `0px` border-radius, `#FF2D2D` red accent, pure black/white palette, bold 4px borders with hard 5px drop shadows, Archivo Black + DM Sans typography.
-
-## Features
-
-- **Password Performance Lab** — the main page. Analyze any password with a JS and WASM implementation running independently. Benchmarks N iterations, collects statistics, removes outliers via IQR, compares results.
-- **Strength Analysis** — entropy-based scoring identical in both JS and Rust. Score = `entropy * 0.8 + variety_bonus - penalties`, clamped 0–100.
-- **Random password generator** — `crypto.getRandomValues` with rejection sampling to avoid modulo bias. Configurable character sets.
-- **Widget drawer** — slide-out panel with weather, daily fact, and GitHub widgets (lazy-loaded on first open).
+1. **01 · Compute (`#compute`)** — Iterative SHA-256 hash chaining (`sha256_chain`) comparing pure TypeScript against Rust `sha2`, with bit-for-bit digest verification.
+2. **02 · Memory (`#memory`)** — Interactive Mandelbrot fractal rendered into WASM linear memory and read via a zero-copy `Uint8ClampedArray` view over `WebAssembly.Memory`.
+3. **03 · Boundary (`#boundary`)** — Measures JS↔WASM FFI overhead by comparing N individual calls against 1 batched call for both UTF-8 strings (`FNV-1a`) and scalar `u32` calls.
+4. **04 · Worker (`#worker`)** — Runs SHA-256 proof-of-work mining (`mine_proof_of_work`) on the main thread vs. inside a Web Worker next to a live FPS and frame-stall monitor.
 
 ## Getting Started
 
@@ -31,21 +25,17 @@ pnpm dev
 
 ## Build WASM
 
-The WASM module source lives in `wasm-password/`. After editing `lib.rs`, rebuild and sync:
+The Rust crate lives in `wasm-lab/`. After editing `wasm-lab/src/lib.rs`, rebuild directly into `src/wasm/`:
 
 ```bash
-# Requires rustup (not Homebrew rustc) — prefix PATH if needed
-PATH="$HOME/.cargo/bin:$HOME/.rustup/toolchains/stable-aarch64-apple-darwin/bin:$PATH" \
-  pnpm build:wasm
-
-# Sync output to src/wasm/ (app imports from there)
-cp public/wasm-real/password_strength_wasm* src/wasm/
+PATH="$HOME/.cargo/bin:$PATH" pnpm build:wasm
 ```
 
-## Production Build
+## Production Build & Lint
 
 ```bash
 pnpm build
+pnpm lint
 ```
 
 > Ensure `.wasm` files are served with `Content-Type: application/wasm`.

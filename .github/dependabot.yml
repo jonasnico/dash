@@ -21,15 +21,12 @@ updates:
         patterns:
           - "*"
 
-  - package-ecosystem: github-actions
-    directory: "/"
+  - package-ecosystem: "cargo"
+    directory: "/wasm-lab"
     schedule:
       interval: "weekly"
+      day: "monday"
       time: "08:00"
       timezone: "Europe/Oslo"
     cooldown:
       default-days: 7
-    groups:
-      github:
-        patterns:
-          - "*"     

@@ -1,14 +1,14 @@
 {
-  "name": "password-strength-wasm",
+  "name": "wasm-lab",
   "type": "module",
   "version": "0.1.0",
   "files": [
-    "password_strength_wasm_bg.wasm",
-    "password_strength_wasm.js",
-    "password_strength_wasm.d.ts"
+    "wasm_lab_bg.wasm",
+    "wasm_lab.js",
+    "wasm_lab.d.ts"
   ],
-  "main": "password_strength_wasm.js",
-  "types": "password_strength_wasm.d.ts",
+  "main": "wasm_lab.js",
+  "types": "wasm_lab.d.ts",
   "sideEffects": [
     "./snippets/*"
   ]
